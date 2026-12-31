@@ -6,7 +6,12 @@ var path = require("path");
 var vm = require("vm");
 
 var html = fs.readFileSync(path.join(__dirname, "dom.html"), "utf8");
-var script = html.match(/<script[^>]*>([\s\S]*?)<\/script>/)[1];
+var scriptStart = html.indexOf('<script type="text/javascript" charset="utf-8">');
+assert.notStrictEqual(scriptStart, -1);
+scriptStart = html.indexOf(">", scriptStart) + 1;
+var scriptEnd = html.indexOf("</script>", scriptStart);
+assert.notStrictEqual(scriptEnd, -1);
+var script = html.slice(scriptStart, scriptEnd);
 var names = [
     "innerHTML", "domNewNodes", "domCloneNode", "domReuseNodes",
     "domReuseNodesWithFragment", "domWithFragment",
