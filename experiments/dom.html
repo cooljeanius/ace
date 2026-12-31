@@ -387,8 +387,20 @@
         + "<br><br><a onclick='clearResults()' href='?'>clearResults</a>";
     }
     
-    if (method && tests.has(method) && typeof tests.get(method) === 'function') {
-        var update = tests.get(method)();
+    var test;
+    switch (method) {
+        case "innerHTML": test = tests.get("innerHTML"); break;
+        case "domNewNodes": test = tests.get("domNewNodes"); break;
+        case "domCloneNode": test = tests.get("domCloneNode"); break;
+        case "domReuseNodes": test = tests.get("domReuseNodes"); break;
+        case "domReuseNodesWithFragment": test = tests.get("domReuseNodesWithFragment"); break;
+        case "domWithFragment": test = tests.get("domWithFragment"); break;
+        case "domdomReuseNodes_allowTextNodes": test = tests.get("domdomReuseNodes_allowTextNodes"); break;
+        case "domdomReuseNodes_AllWrapped": test = tests.get("domdomReuseNodes_AllWrapped"); break;
+    }
+
+    if (typeof test === "function") {
+        var update = test();
         runTest(update, function(e, a) {
             var all = localStorage["m_" + method];
             localStorage["m_" + method] = all ?   all + "," + a : a;
