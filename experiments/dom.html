@@ -11,7 +11,7 @@
 
 <script type="text/javascript" charset="utf-8">
     var tests = new Map();
-    tests.innerHTML = function() {
+    tests.set("innerHTML", function() {
         function update(rootEl, lines) {
             var html = []
             for (var i = 0; i < lines.length; i++) {
@@ -28,8 +28,8 @@
             }
         }
         return update;
-    }
-    tests.domNewNodes = function() {
+    });
+    tests.set("domNewNodes", function() {
         function elt(parent, name, className, content) {
             var el = document.createElement(name);
             if (content) {
@@ -62,8 +62,8 @@
             }
         }
         return update;
-    }
-    tests.domCloneNode = function() {
+    });
+    tests.set("domCloneNode", function() {
         var els = {}
         function elt(parent, name, className, content) {
             if (!els[name]) els[name] = document.createElement(name);
@@ -98,8 +98,8 @@
             }
         }
         return update;
-    }
-    tests.domReuseNodes = function() {
+    });
+    tests.set("domReuseNodes", function() {
         function elt(parent, name, className, content) {
             var el = document.createElement(name);
             if (content) {
@@ -146,8 +146,8 @@
             clearEl(rootEl, ch.length - i)
         }
         return update;
-    }
-    tests.domReuseNodesWithFragment = function() {
+    });
+    tests.set("domReuseNodesWithFragment", function() {
         function elt(parent, name, className, content) {
             var el = document.createElement(name);
             if (content) {
@@ -197,8 +197,8 @@
             clearEl(rootEl, ch.length - i)
         }
         return update;
-    }
-    tests.domWithFragment = function() {
+    });
+    tests.set("domWithFragment", function() {
         function elt(parent, name, className, content) {
             var el = document.createElement(name);
             if (content) {
@@ -233,9 +233,9 @@
             }
         }
         return update;
-    }
+    });
     
-    tests.domdomReuseNodes_allowTextNodes = function dom31() {
+    tests.set("domdomReuseNodes_allowTextNodes", function dom31() {
         function elt(parent, name, className, content) {
             var el = document.createElement(name);
             if (content) {
@@ -292,7 +292,7 @@
             clearEl(rootEl, ch.length - i)
         }
         return update;
-    }
+    });
     tests.set("domdomReuseNodes_AllWrapped", function dom32() {
         function elt(parent, name, className, content) {
             var el = document.createElement(name);
@@ -381,7 +381,7 @@
     }
     
     function showResults() {
-        document.getElementById("root").innerHTML = Object.keys(tests).map(function(x) { 
+        document.getElementById("root").innerHTML = Array.from(tests.keys()).map(function(x) {
             return "<a href='?test=" + x + "'>" + x + "</a>: " + (localStorage["m_" + x] || "no results");
         }).join("<br>")
         + "<br><br><a onclick='clearResults()' href='?'>clearResults</a>";
