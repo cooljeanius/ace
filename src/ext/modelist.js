@@ -18,14 +18,20 @@
  */
 var modes = [];
 /**
- * Suggests a mode based on the file extension present in the given path
+ * Suggests a mode based on the file extension and optional file contents.
  * @param {string} path The path to the file
+ * @param {string} [content] File contents used to disambiguate shared extensions.
  * @returns {Mode} Returns an object containing information about the
  *  suggested mode.
  */
-function getModeForPath(path) {
+function getModeForPath(path, content) {
     var mode = modesByName.text;
     var fileName = path.split(/[\/\\]/).pop();
+    if (/\.r$/i.test(fileName) && content &&
+        (/^[ \t]*(?:resource|data|type)[ \t]+'[^'\r\n]{4}'[ \t\r\n]*(?:\([^\r\n]*\)[ \t\r\n]*)?\{/m.test(content) ||
+         /^[ \t]*#[ \t]*include[ \t]+(?:["]Types\.r["]|<Types\.r>|["]Carbon\/Carbon\.r["]|<Carbon\/Carbon\.r>)/m.test(content))) {
+        return modesByName.rez;
+    }
     for (var i = 0; i < modes.length; i++) {
         if (modes[i].supportsFile(fileName)) {
             mode = modes[i];
@@ -218,6 +224,7 @@ var supportedModes = {
     Razor:       ["cshtml|asp"],
     RDoc:        ["Rd"],
     Red:         ["red|reds"],
+    Rez:         ["r"],
     RHTML:       ["Rhtml"],
     Robot:       ["robot|resource"],
     RST:         ["rst"],

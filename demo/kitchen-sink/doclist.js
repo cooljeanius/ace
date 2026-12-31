@@ -21,7 +21,7 @@ function initDoc(file, path, doc) {
         session.setUseWrapMode(true);
         session.setWrapLimitRange(80, 80);
     }
-    var mode = modelist.getModeForPath(path);
+    var mode = modelist.getModeForPath(path, file);
     session.modeName = mode.name;
     session.setMode(mode.mode);
     return session;

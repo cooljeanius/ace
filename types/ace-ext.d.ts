@@ -590,12 +590,13 @@ declare module "ace-code/src/ext/menu_tools/overlay_page" {
 }
 declare module "ace-code/src/ext/modelist" {
     /**
-     * Suggests a mode based on the file extension present in the given path
+     * Suggests a mode based on the file extension and optional file contents.
      * @param {string} path The path to the file
+     * @param {string} [content] File contents used to disambiguate shared extensions.
      * @returns {Mode} Returns an object containing information about the
      *  suggested mode.
      */
-    export function getModeForPath(path: string): Mode;
+    export function getModeForPath(path: string, content?: string): Mode;
     /**
      * Represents an array to store various syntax modes.
      *

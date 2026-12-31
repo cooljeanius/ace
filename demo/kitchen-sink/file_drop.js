@@ -16,7 +16,7 @@ module.exports = function(editor) {
             if (window.FileReader) {
                 var reader = new FileReader();
                 reader.onload = function() {
-                    var mode = modelist.getModeForPath(file.name);
+                    var mode = modelist.getModeForPath(file.name, reader.result);
                     editor.session.doc.setValue(reader.result);
                     editor.session.setMode(mode.mode);
                     editor.session.modeName = mode.name;

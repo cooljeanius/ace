@@ -1386,6 +1386,10 @@ declare module "ace-code/src/mode/redshift" {
     export const Mode: new () => import("ace-code").Ace.SyntaxMode;
 }
 
+declare module "ace-code/src/mode/rez" {
+    export const Mode: new () => import("ace-code").Ace.SyntaxMode;
+}
+
 declare module "ace-code/src/mode/rhtml_highlight_rules" {
     export const RHtmlHighlightRules: new () => import("ace-code").Ace.HighlightRules;
 }

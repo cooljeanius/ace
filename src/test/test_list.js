@@ -24,6 +24,7 @@ module.exports = [
     "ace/ext/error_marker_test",
     "ace/ext/hardwrap_test",
     "ace/ext/inline_autocomplete_test",
+    "ace/ext/modelist_test",
     "ace/ext/simple_tokenizer_test",
     "ace/ext/static_highlight_test",
     "ace/ext/whitespace_test",
